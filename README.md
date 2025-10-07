@@ -1,16 +1,101 @@
-# React + Vite
+# Results Summary Mini App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small, responsive React app that displays a results summary card with category scores. Built with Vite, React, and Tailwind CSS. Inspired by the Frontend Mentor "Results summary component" challenge.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Responsive layout (mobile-first) with Tailwind CSS
+- Results card with gradient background and score circle
+- Summary list with per-category icons and color accents
+- Data-driven from `public/data.json`
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React + Vite
+- Tailwind CSS
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Start the dev server:
+
+```bash
+npm run dev
+```
+
+3. Build for production:
+
+```bash
+npm run build
+```
+
+4. Preview the production build locally:
+
+```bash
+npm run preview
+```
+
+## Project Structure
+
+```
+src/
+  App.jsx
+  index.css
+  main.jsx
+  assets/
+    images/
+      icon-reaction.svg
+      icon-memory.svg
+      icon-verbal.svg
+      icon-visual.svg
+  components/
+    ResultsSummary.jsx
+    ResultCard.jsx
+    SummaryList.jsx
+    SummaryItem.jsx
+  pages/
+    ResultsSummary.jsx (not used directly; main is under components/)
+public/
+  data.json (category, score per item)
+```
+
+## How Icons Are Wired
+
+Icons are colocated under `src/assets/images`. In `src/components/SummaryList.jsx`, a simple category-to-icon map selects the correct icon for each item based on the `category` coming from `public/data.json`, and passes it to `SummaryItem` as the `icon` prop.
+
+If you change category names in `data.json`, update the `categoryToIcon` keys accordingly.
+
+## Responsiveness
+
+Mobile-first Tailwind classes are applied across components:
+
+- `ResultsSummary.jsx`: stacks column on small screens, row on `md+`; constrained by `max-w-[48rem]`
+- `ResultCard.jsx`: full width on mobile; responsive padding, circle, and text sizes
+- `SummaryList.jsx`: full width on mobile; button becomes full width on mobile
+- `SummaryItem.jsx`: rows expand to full width and adjust padding on mobile
+- `App.jsx`: uses `min-h-screen` with mobile padding; centers on desktop
+
+You can tweak breakpoints or spacing by editing Tailwind classes in each component.
+
+## Customization
+
+- Update colors: Tailwind utility classes in components (e.g., `bg-*`, `text-*`)
+- Adjust breakpoints: change `md:` prefixes or add more (e.g., `lg:`)
+- Replace icons: drop new assets into `src/assets/images` and update the mapping
+- Modify data: edit `public/data.json` (expects an array of `{ category, score }` and optionally `icon` if you decide to inline paths)
+
+## Scripts
+
+- `dev`: start Vite dev server
+- `build`: production build
+- `preview`: preview the build locally
+
+## Acknowledgements
+
+- Challenge inspiration: Frontend Mentor
+- Built with React, Vite, and Tailwind CSS
